@@ -137,8 +137,8 @@ deterministic suite only — the hypothesis suites are excluded, because a test
 that reaches a branch only sometimes makes both mutmut's test-selection mapping
 and the score itself irreproducible.
 
-Baseline: **614 of 637 mutants killed (96.4%)**. Every survivor is an equivalent
-mutant, in one of five classes:
+Baseline: **612 of 637 mutants killed (96.1%)**. Every survivor is an equivalent
+mutant, in one of six classes:
 
 | Class | Why it cannot be killed |
 |---|---|
@@ -147,6 +147,7 @@ mutant, in one of five classes:
 | `_closed = None`, `_storage_degraded = None` | Used only as a boolean; `None` is as falsy as `False`. |
 | Dropping `retry_after=None` from `CircuitOpenError(...)` | The keyword repeats the constructor default. |
 | `_emit_transitions(..., after=None)` on paths that never enter `OPEN`, and the `_detach_shared_view` / storage-callback variants | The timer branch only reacts to `OPEN`; on these paths both arguments are equal, or the timer is already shut down. |
+| A ternary condition forced by `or True` / `and False` when both branches behave alike: `_shared_gate` returning the shared `CLOSED` in place of `None`, `_admit_local` calling `retry_after()` for an admitted call | Both callers of `_shared_gate` only test for `HALF_OPEN`, so `CLOSED` and `None` lead to the same admission. `acquire()` never admits a call in `OPEN`, so `retry_after()` returns `None` for an admitted call too; the ternary only saves that call on the hot path. |
 
 If a run turns up a survivor outside those classes, it is a missing test — write
 it rather than raising `SURVIVOR_BUDGET` in the workflow.

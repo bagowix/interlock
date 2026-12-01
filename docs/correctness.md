@@ -86,10 +86,11 @@ closes that gap for the two modules where a surviving mutant is a real bug:
 [`[tool.mutmut]`](https://github.com/bagowix/interlock/blob/main/pyproject.toml)
 in `pyproject.toml`.
 
-Baseline: **526 of 549 mutants killed (95.8%)**. Every survivor is an
-equivalent mutant in one of five enumerated classes — an unread sentinel
+Baseline: **612 of 637 mutants killed (96.1%)**. Every survivor is an
+equivalent mutant in one of six enumerated classes — an unread sentinel
 default, a comparison that only ever uses `!=`, a value used solely as a
-boolean — documented with the reasoning in
+boolean, a ternary whose two branches have the same effect — documented with
+the reasoning in
 [`CONTRIBUTING.md`](https://github.com/bagowix/interlock/blob/main/CONTRIBUTING.md#mutation-testing).
 A survivor outside those classes is treated as a missing test, not as grounds
 to raise the budget.
