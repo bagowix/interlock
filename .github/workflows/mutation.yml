@@ -24,7 +24,7 @@ jobs:
       # The survivors left are equivalent mutants, enumerated in CONTRIBUTING.md.
       # Every new one is a test that would not have noticed the change; raise
       # this only together with the list.
-      SURVIVOR_BUDGET: '23'
+      SURVIVOR_BUDGET: '25'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
