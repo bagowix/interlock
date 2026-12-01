@@ -31,6 +31,13 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   `breaker.call(...)` cancels the call, a cancellation is never recorded, and a
   dependency that hangs never trips the breaker.
 
+### Fixed
+
+- **The correctness page quotes the current mutation score.** It still showed
+  an old baseline, 526 of 549 mutants killed, with five classes of equivalent
+  mutants. It now shows 612 of 637 and the sixth class, which came with the
+  ternary mutations of mutmut 3.8.0.
+
 ## [2.8.2] - 2026-10-17
 
 ### Added
