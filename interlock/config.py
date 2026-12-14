@@ -24,9 +24,11 @@ class Config:
     name. Failure classification (which exceptions/results count) is a separate
     concern, handled by the ``FailureClassifier``, not here.
 
-    Defaults follow resilience4j: trip at 50% failures over at least 10 calls,
-    treat calls slower than 60s as slow (but never trip on slowness alone until
-    tuned), stay open 60s before a single probe is allowed.
+    Defaults follow resilience4j: trip at 50% failures, treat calls slower than
+    60s as slow and trip on slowness only when every call in the window is slow,
+    stay open 60s, then admit 10 probes. Two defaults are interlock's own: the
+    rate counts after 10 calls (resilience4j waits for 100), and the probes go
+    one at a time.
 
     ``wait_duration_backoff_multiplier`` lengthens the open wait after each probe
     round that fails back-to-back, capped by ``wait_duration_in_open_max``. It
