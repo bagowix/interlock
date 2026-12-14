@@ -48,9 +48,11 @@ breaker = CircuitBreaker(
 )
 ```
 
-The defaults follow resilience4j: trip at a 50% failure rate over at least 10
-calls, stay open for 60s, then admit up to 10 probe calls (one at a time) and
-decide from their outcomes. See [Configuration](guides/configuration.md) for
+The defaults follow resilience4j: trip at a 50% failure rate, stay open for
+60s, then admit up to 10 probe calls and decide from their outcomes. Two
+defaults are interlock's own. The rate counts after 10 calls, where
+resilience4j waits for 100, and the probes go one at a time, where resilience4j
+admits them concurrently. See [Configuration](guides/configuration.md) for
 every option.
 
 For an existing production dependency, start with
