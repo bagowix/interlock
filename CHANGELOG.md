@@ -47,6 +47,16 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   that the breaker never trips on slowness alone until tuned; with the default
   threshold of `1.0` it trips once every call in the window is slow.
 
+- **A plain `uv run pytest` passes the Redis tests again.** Since redis 8.2.0
+  entered the lockfile (#265), fakeredis 2.36.2 failed to build a client: it
+  walks the closure of the redis-py decorator that marks deprecated arguments
+  and stopped at a method descriptor there. Every local run without a Redis
+  server failed the 27 tests of `tests/test_redis_storage.py`, and CI did not
+  notice. Its main job runs that file against a real server, and `extras-min`
+  runs it on fakeredis only with redis pinned to 5.0.0. fakeredis is now
+  2.41.0, and `extras-min` also runs the file on fakeredis with the locked
+  versions.
+
 ## [2.8.2] - 2026-10-17
 
 ### Added
