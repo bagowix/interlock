@@ -38,6 +38,15 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   mutants. It now shows 612 of 637 and the sixth class, which came with the
   ternary mutations of mutmut 3.8.0.
 
+- **Getting started and the `Config` docstring describe the defaults
+  correctly.** Both said the defaults follow resilience4j, down to the minimum
+  of 10 calls before the failure rate counts. resilience4j waits for 100 calls
+  and admits its probes concurrently, so anyone comparing the two libraries or
+  moving a resilience4j config across got both of those wrong. Both texts now
+  name the two defaults interlock chose for itself. The docstring also said
+  that the breaker never trips on slowness alone until tuned; with the default
+  threshold of `1.0` it trips once every call in the window is slow.
+
 ## [2.8.2] - 2026-10-17
 
 ### Added
